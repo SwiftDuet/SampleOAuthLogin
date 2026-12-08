@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Runs Vite's development server and the application, built with its HotReloadable trait, which shows the page from
-that server: the page updates as it's edited, with Vite's hot module replacement. The server stops when the
+"""Runs Vite's development server and the application, built with its HotReloadable trait, which shows the pages from
+that server: the pages update as it's edited, with Vite's hot module replacement. The server stops when the
 application quits.
 """
 
@@ -21,7 +21,7 @@ if npm is None:
     sys.exit("npm isn't on the PATH: install Node.js, which has it.")
 
 # The cassette is linked into the executable, so it must be there for the build to link, even though the
-# window shows the server's page: BuildFrontend.py, which also runs sdgen, and sdcassette make it.
+# windows show the server's pages: BuildFrontend.py, which also runs sdgen, and sdcassette make it.
 for command in (
     [sys.executable, "Scripts/BuildFrontend.py"],
     ["sdcassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
@@ -31,10 +31,10 @@ for command in (
 
 server = subprocess.Popen([npm, "run", "dev", "--", "--clearScreen", "false"], cwd=source)
 try:
-    # The window loads the page as soon as it opens, so the server must answer first.
+    # The windows load their pages as soon as they open, so the server must answer first.
     for _ in range(100):
         try:
-            urllib.request.urlopen("http://localhost:5173/")
+            urllib.request.urlopen("http://localhost:5173/user.html")
             break
         except OSError:
             time.sleep(0.1)

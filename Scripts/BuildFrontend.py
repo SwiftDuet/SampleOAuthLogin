@@ -2,7 +2,7 @@
 """Compiles the frontend, from FrontendSource into Sources/Frontend, which Run.py and Distribute.py pack into the
 cassette.
 
-It generates the TypeScript of the window with sdgen, installs the frontend's dependencies if they're missing,
+It generates the TypeScript of the windows with sdgen, installs the frontend's dependencies if they're missing,
 empties the destination, keeping its .gitignore, and builds the pages with Vite.
 """
 

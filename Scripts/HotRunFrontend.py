@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs Vite's development server, with hot module replacement, and opens the page in the browser.
 
-The server is at http://localhost:5173. Stop it with Ctrl+C. In the browser, the page has no application to talk to.
+The server is at http://localhost:5173, with the pages developer.html, user.html and instance.html. Stop it with Ctrl+C. In the browser, the page has no application to talk to.
 HotRun.py runs the server with the application, which shows the page instead of the browser.
 """
 
@@ -26,7 +26,7 @@ if subprocess.run(["sdgen", "Sources/SampleOAuthLogin", "-e", "ts", "-r", "."]).
 if not (source / "node_modules").is_dir() and subprocess.run([npm, "ci"], cwd=source).returncode != 0:
     sys.exit(1)
 
-threading.Timer(1.5, webbrowser.open, ["http://localhost:5173/"]).start()
+threading.Timer(1.5, webbrowser.open, ["http://localhost:5173/user.html"]).start()
 try:
     sys.exit(subprocess.run([npm, "run", "dev", "--", "--clearScreen", "false"], cwd=source).returncode)
 except KeyboardInterrupt:

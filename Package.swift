@@ -20,12 +20,11 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", branch: "main"),
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "0.2.0"),
     ],
     targets: [
         // The cassette target: Main.cassette, the pages of Sources/Frontend, which Scripts/Run.py packs, and
-        // Main.cassette.c, which embeds it in the executable. Neither is committed: pack the cassette before
-        // building.
+        // Main.cassette.c, which embeds it in the executable. Neither is committed: pack the cassette before building.
         .target(
             name: "FrontendCassette",
             dependencies: [
@@ -40,6 +39,7 @@ let package = Package(
                 "SDBundlerMailbox",
                 .product(name: "SwiftDuet", package: "SwiftDuet"),
                 .product(name: "Cassette", package: "SwiftDuet"),
+                .product(name: "LoopbackRedirect", package: "SwiftDuet"),
                 "FrontendCassette",
             ],
             swiftSettings: swiftSettings

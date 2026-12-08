@@ -1,0 +1,118 @@
+body {
+  height: auto;
+}
+
+.toolbar {
+  margin-top: calc(var(--space) * 1.5);
+}
+
+.toolbar button {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.empty {
+  margin: auto;
+}
+
+/* The steps: a thin line down the left, with a dot for each. */
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 0 0 calc(var(--space) * 3) 28px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 10px var(--font);
+}
+
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 8.5px;
+  top: 24px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.steps li.failed::before {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steps .muted {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+/* A value: its name above, and the value, which can be selected, in a quiet box. */
+
+.field {
+  margin-top: calc(var(--space) * 1.25);
+}
+
+.field .name {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.copy {
+  margin-left: auto;
+  padding: 0 4px;
+  font-size: 11px;
+  opacity: 0;
+}
+
+.field:hover .copy {
+  opacity: 1;
+}
+
+.value {
+  display: block;
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--surface);
+  font: 11.5px/1.55 var(--mono);
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+pre.value {
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

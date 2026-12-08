@@ -1,0 +1,32 @@
+.credentials {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.secret {
+  position: relative;
+}
+
+.secret input {
+  padding-right: 64px;
+}
+
+.secret button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.setup {
+  margin: 0 0 var(--space);
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.setup li::marker {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,7 +1,41 @@
-/* The counter: the count, large, and the buttons that change it, in the system's colours, light or dark. */
+/*
+ * The three windows' style: minimal, for developers. A short scale of sizes, one accent colour, hairlines rather than
+ * boxes, and the system's fonts, with the values in a monospaced one. Light or dark, as the system is.
+ */
+
 :root {
   color-scheme: light dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --font: system-ui, -apple-system, 'Segoe UI', 'Cantarell', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+
+  --text: #1d1d1f;
+  --muted: color-mix(in srgb, var(--text) 56%, transparent);
+  --faint: color-mix(in srgb, var(--text) 34%, transparent);
+  --hairline: color-mix(in srgb, var(--text) 11%, transparent);
+  --surface: color-mix(in srgb, var(--text) 3.5%, var(--background));
+  --background: #fbfbfd;
+  --accent: #3366ff;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --danger: #d93a3a;
+  --success: #2f9e62;
+
+  --radius: 8px;
+  --space: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ececef;
+    --background: #18181b;
+    --accent: #7096ff;
+    --danger: #ff6b6b;
+    --success: #4cc38a;
+  }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 html,
@@ -11,62 +45,229 @@ body {
 }
 
 body {
-  display: grid;
-  place-items: center;
-  background: Canvas;
-  color: CanvasText;
+  background: var(--background);
+  color: var(--text);
+  font: 13px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
   -webkit-user-select: none;
   user-select: none;
   cursor: default;
 }
 
-main {
-  display: grid;
-  justify-items: center;
-  gap: 18px;
-  text-align: center;
-}
-
-.count {
-  font-size: 88px;
-  font-weight: 200;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.buttons {
+#app {
+  min-height: 100%;
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+}
+
+/* The header of a window: what it is, in a line or two. */
+
+header {
+  padding: calc(var(--space) * 3) calc(var(--space) * 3) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+header p,
+.muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+main {
+  flex: 1;
+  padding: calc(var(--space) * 3);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+}
+
+h2 {
+  margin: 0 0 var(--space);
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* Fields and buttons. */
+
+label {
+  display: grid;
+  gap: 4px;
+}
+
+label > span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font: 12px var(--mono);
+  outline: none;
+  transition: border-color 120ms, box-shadow 120ms;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 button {
-  width: 56px;
-  height: 40px;
-  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, CanvasText 6%, Canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--background);
   color: inherit;
-  font: inherit;
-  font-size: 16px;
+  font: 500 13px var(--font);
   cursor: pointer;
+  transition: background 120ms, border-color 120ms, opacity 120ms;
 }
 
 button:hover {
-  background: color-mix(in srgb, CanvasText 12%, Canvas);
+  background: var(--surface);
 }
 
 button:active {
-  transform: translateY(1px);
+  transform: translateY(0.5px);
 }
 
-.note {
-  max-width: 40ch;
-  margin: 0;
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+
+button.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: white;
+}
+
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, black);
+}
+
+button.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+button.quiet:hover:not(:disabled) {
+  color: var(--text);
+}
+
+/* Small pieces. */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+}
+
+.chip {
+  padding: 1px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 11.5px var(--mono);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
   font-size: 12px;
-  opacity: 0.6;
 }
 
-code {
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 11px;
+.status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.status.on::before {
+  background: var(--success);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--hairline);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "sample-o-auth-login-frontend",
-  "description": "The page of SampleOAuthLogin's window. It shows the count that Swift sends and asks to change it.",
+  "description": "The pages of SampleOAuthLogin's three windows: the developer's, the user's and the instance's, which show a login with Google that Swift runs.",
   "private": true,
   "version": "0.0.0",
   "type": "module",

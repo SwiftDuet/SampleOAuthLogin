@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Runs sdgen with its watch option, which generates the TypeScript of the window again whenever its Swift declarations
-change.
+"""Runs sdgen with its watch option, which generates the TypeScript of the windows again whenever their Swift
+declarations change.
 """
 
 import os

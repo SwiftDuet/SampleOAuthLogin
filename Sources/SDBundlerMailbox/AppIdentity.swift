@@ -9,7 +9,7 @@
 /// instead.
 public struct AppIdentity: Sendable {
     /// The application's identifier, in reverse DNS.
-    public static let appID = "org.swiftduet.SampleOAuth"
+    public static let appID = "org.swiftduet.sampleoauthlogin"
     /// The application's name, as people see it.
     public static let name = "SampleOAuthLogin"
     /// The whole version.
