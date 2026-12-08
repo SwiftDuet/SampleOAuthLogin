@@ -20,14 +20,11 @@ Base:
   MacOSAppBundle:
     Category: public.app-category.developer-tools
 
-# The folder of Packaging: copy packed into one executable with wrappe, which unpacks it into the user's local
-# application data.
 "Windows: Base":
   WindowsExeFolder:
-    Packaging: wrappe
+    Packaging: copy
 
-# The folder of Packaging: copy packed into one executable with wrappe, which unpacks it into ~/.local/share.
 "Linux: Base":
   LinuxElfFolder:
-    Packaging: wrappe
+    Packaging: copy
     Categories: [Development]
