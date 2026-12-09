@@ -18,6 +18,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces its running builds. Pushes to main and tags always run to the end.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   SWIFT_VERSION: "6.4.2"
 
@@ -25,6 +30,7 @@ jobs:
   distribute:
     name: ${{ matrix.profile }}
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     permissions:
       # To publish the zips in the release of a tag.
       contents: write
@@ -131,8 +137,29 @@ jobs:
       - name: Put SwiftDuet's tools on the PATH
         run: echo "$RUNNER_TEMP/SwiftDuetTools" >> "$GITHUB_PATH"
 
+      # sdbundler's release build of the application, with SwiftDuet and its dependencies (swift-syntax and others),
+      # which is most of the time of the next step. Kept between runs so that only the application is compiled
+      # again; the key follows SwiftDuet's commit and the package's manifest, and an older build is the fallback.
+      - name: Restore the application's build
+        id: build
+        uses: actions/cache/restore@v4
+        with:
+          path: .bundlerBuild
+          key: bundler-build-${{ runner.os }}-${{ runner.arch }}-${{ env.SWIFT_VERSION }}-${{ steps.swiftduet.outputs.commit }}-${{ hashFiles('Package.swift') }}
+          restore-keys: |
+            bundler-build-${{ runner.os }}-${{ runner.arch }}-${{ env.SWIFT_VERSION }}-${{ steps.swiftduet.outputs.commit }}-
+            bundler-build-${{ runner.os }}-${{ runner.arch }}-${{ env.SWIFT_VERSION }}-
+
       - name: Make the distributable
         run: python Scripts/Distribute.py "${{ matrix.profile }}"
+
+      # Saved from main only, and only when the exact key was not found.
+      - name: Save the application's build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.build.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .bundlerBuild
+          key: bundler-build-${{ runner.os }}-${{ runner.arch }}-${{ env.SWIFT_VERSION }}-${{ steps.swiftduet.outputs.commit }}-${{ hashFiles('Package.swift') }}
 
       - name: Name the zip
         id: zip
