@@ -9,7 +9,7 @@ import Foundation
 /// ```swift
 /// let request = AuthorizationRequest(clientID: clientID, redirectURI: listener.redirectURI)
 /// Desktop.shared.openExternally(request.url)
-/// let redirect = try await listener.redirect(respondingWith: page, timeout: .seconds(300))
+/// let redirect = try await listener.waitForRedirect(respondingWith: page, timeout: .seconds(300))
 /// let code = try request.code(from: redirect)
 /// ```
 ///

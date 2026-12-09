@@ -20,7 +20,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "0.2.0"),
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "0.3.0"),
     ],
     targets: [
         // The cassette target: Main.cassette, the pages of Sources/Frontend, which Scripts/Run.py packs, and

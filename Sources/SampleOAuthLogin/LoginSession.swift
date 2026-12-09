@@ -214,7 +214,7 @@ final class LoginSession {
         )
 
         // 4. Wait for the browser to come back to the redirect URI, for up to five minutes, and read the code.
-        let redirect = try await listener.redirect(respondingWith: Self.browserPage, timeout: .seconds(300))
+        let redirect = try await listener.waitForRedirect(respondingWith: Self.browserPage, timeout: .seconds(300))
         let code = try request.code(from: redirect)
         phase = .exchangingCode
         record(
