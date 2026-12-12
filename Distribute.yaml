@@ -1,8 +1,8 @@
-# The profiles of sdbundler, which makes SampleOAuthLogin's distributables, with Scripts/Distribute.py or with:
+# The profiles of sd-cli bundle, which makes SampleOAuthLogin's distributables, with Scripts/Distribute.py or with:
 #
-#     sdbundler -p Mac -o Distributables      # on macOS
-#     sdbundler -p Windows -o Distributables  # on Windows
-#     sdbundler -p Linux -o Distributables    # on Linux
+#     sd-cli bundle -p Mac -o Distributables      # on macOS
+#     sd-cli bundle -p Windows -o Distributables  # on Windows
+#     sd-cli bundle -p Linux -o Distributables    # on Linux
 #
 # The pages must be compiled and packed into the cassette first, which Scripts/Distribute.py does.
 #

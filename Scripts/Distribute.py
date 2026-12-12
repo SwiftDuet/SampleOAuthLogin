@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Compiles the frontend with BuildFrontend.py, packs it into the cassette, and runs sdbundler on this project, as a
-profile of Distribute.yaml says.
+"""Compiles the frontend with BuildFrontend.py, packs it into the cassette, and runs sd-cli bundle on this
+project, as a profile of Distribute.yaml says.
 
     Distribute.py [profile]
 
@@ -61,8 +61,8 @@ else:
 
 for command in (
     [sys.executable, "Scripts/BuildFrontend.py"],
-    ["sdcassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
+    ["sd-cli", "cassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
 ):
     if subprocess.run(command).returncode != 0:
         sys.exit(1)
-sys.exit(subprocess.run(["sdbundler", "-p", profile, "-o", "Distributables", "--force"]).returncode)
+sys.exit(subprocess.run(["sd-cli", "bundle", "-p", profile, "-o", "Distributables", "--force"]).returncode)

@@ -21,10 +21,10 @@ if npm is None:
     sys.exit("npm isn't on the PATH: install Node.js, which has it.")
 
 # The cassette is linked into the executable, so it must be there for the build to link, even though the
-# windows show the server's pages: BuildFrontend.py, which also runs sdgen, and sdcassette make it.
+# windows show the server's pages: BuildFrontend.py, which also runs sd-cli generate, and sd-cli cassette pack make it.
 for command in (
     [sys.executable, "Scripts/BuildFrontend.py"],
-    ["sdcassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
+    ["sd-cli", "cassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
 ):
     if subprocess.run(command).returncode != 0:
         sys.exit(1)

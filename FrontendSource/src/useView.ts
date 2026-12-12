@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks'
 /** Whether the page runs in the application. In a browser, with Scripts/HotRunFrontend.py, there's no Swift. */
 export const connected = 'be' in globalThis
 
-/** A window object that sdgen generated, with a `view` that Swift tells the page. */
+/** A window object that sd-cli generate generated, with a `view` that Swift tells the page. */
 interface Viewed<View> {
   listen(name: 'view', callback: (value: View) => void): () => void
 }
