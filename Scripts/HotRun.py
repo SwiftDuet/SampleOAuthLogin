@@ -24,7 +24,10 @@ if npm is None:
 # windows show the server's pages: BuildFrontend.py, which also runs sd-cli generate, and sd-cli cassette pack make it.
 for command in (
     [sys.executable, "Scripts/BuildFrontend.py"],
-    ["sd-cli", "cassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
+    [
+        "swift", "run", "sd-cli", "cassette", "pack", "Sources/Frontend",
+        "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main",
+    ],  # fmt: skip
 ):
     if subprocess.run(command).returncode != 0:
         sys.exit(1)

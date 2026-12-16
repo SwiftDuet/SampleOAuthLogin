@@ -52,6 +52,6 @@ Tests/SampleOAuthLoginTests/
 Scripts/                         see Scripts/README.md
 ```
 
-Run it with `Scripts/Run.py`, and make its distributables with `Scripts/Distribute.py`: the repository doesn't have the compiled pages or the cassette, which they make. The scripts need SwiftDuet's tool, `sd-cli`, on the `PATH`. See `Scripts/README.md`.
+Run it with `Scripts/Run.py`, and make its distributables with `Scripts/Distribute.py`: the repository doesn't have the compiled pages or the cassette, which they make. The scripts run SwiftDuet's tool, `sd-cli`, with `swift run sd-cli`, so it doesn't need installing. See `Scripts/README.md`.
 
 The organisation follows SwiftDuet's [model project organisation](https://github.com/SwiftDuet/CreateAppAssistant/blob/main/Documentation/ModelProjectOrganization.md).

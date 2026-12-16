@@ -14,7 +14,10 @@ os.chdir(root)
 
 for command in (
     [sys.executable, "Scripts/BuildFrontend.py"],
-    ["sd-cli", "cassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
+    [
+        "swift", "run", "sd-cli", "cassette", "pack", "Sources/Frontend",
+        "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main",
+    ],  # fmt: skip
     ["swift", "run", "SampleOAuthLogin"],
 ):
     if subprocess.run(command).returncode != 0:

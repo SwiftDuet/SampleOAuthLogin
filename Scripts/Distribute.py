@@ -61,8 +61,12 @@ else:
 
 for command in (
     [sys.executable, "Scripts/BuildFrontend.py"],
-    ["sd-cli", "cassette", "pack", "Sources/Frontend", "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main"],
+    [
+        "swift", "run", "sd-cli", "cassette", "pack", "Sources/Frontend",
+        "--output", "Sources/FrontendCassette/Main.cassette", "--c-source", "--name", "Main",
+    ],  # fmt: skip
 ):
     if subprocess.run(command).returncode != 0:
         sys.exit(1)
-sys.exit(subprocess.run(["sd-cli", "bundle", "-p", profile, "-o", "Distributables", "--force"]).returncode)
+bundle = ["swift", "run", "sd-cli", "bundle", "-p", profile, "-o", "Distributables", "--force"]
+sys.exit(subprocess.run(bundle).returncode)
